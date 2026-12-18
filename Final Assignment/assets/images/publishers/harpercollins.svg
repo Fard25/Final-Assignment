@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240" role="img" aria-label="HarperCollins">
+  <title>HarperCollins</title>
+  <circle cx="120" cy="120" r="120" fill="#B86E7C"/>
+  <circle cx="120" cy="120" r="100" fill="none" stroke="#FBF1EC" stroke-opacity=".35" stroke-width="2"/>
+  <text x="120" y="147" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="78" fill="#FBF1EC" letter-spacing="2">HC</text>
+  <circle cx="120" cy="196" r="3.5" fill="#FBF1EC" fill-opacity=".55"/>
+</svg>
