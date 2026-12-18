@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="A small, well-loved library of favourite books."
+    />
+    <title>Favourite Books | The Library</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&display=swap"
+    />
+    <link rel="stylesheet" href="./css/styles.css?v=8" />
+    <link rel="stylesheet" href="./css/library.css?v=8" />
+  </head>
+  <body class="library-page">
+    <header class="site-header">
+      <a class="brand" href="./index.html">
+        <span class="brand-mark small" aria-hidden="true">FB</span>
+        <span>Favourite Books</span>
+      </a>
+      <nav class="header-nav" aria-label="Main">
+        <a class="nav-link" href="#shelves">The shelves</a>
+        <a id="nav-action" class="button button-primary button-pill" href="./login.html">
+          Sign in
+        </a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <p class="eyebrow">A personal library</p>
+        <h1>Stories worth keeping, <em>shelved with care.</em></h1>
+        <p class="hero-copy">
+          Wander the shelves of a small, well-loved collection. Pull any book
+          from the shelf to step inside.
+        </p>
+        <div class="hero-stats" aria-live="polite">
+          <span><strong id="stat-books">–</strong> books</span>
+          <span class="dot" aria-hidden="true"></span>
+          <span><strong id="stat-publishers">–</strong> publishers</span>
+        </div>
+      </section>
+
+      <section id="shelves" class="library-section" aria-labelledby="shelves-title">
+        <h2 id="shelves-title" class="visually-hidden">The shelves</h2>
+
+        <div class="bookcase">
+          <div class="bookcase-crown" aria-hidden="true"></div>
+          <div class="bookcase-inner">
+            <div id="shelves-grid" class="shelves is-loading" aria-busy="true"></div>
+          </div>
+          <div class="bookcase-base" aria-hidden="true"></div>
+        </div>
+
+        <aside class="book-preview" aria-live="polite">
+          <div id="preview-cover" class="preview-cover">
+            <span class="preview-cover-empty" aria-hidden="true">❦</span>
+          </div>
+          <p id="preview-eyebrow" class="eyebrow">Take a closer look</p>
+          <h3 id="preview-title">Hover over a spine</h3>
+          <p id="preview-author" class="preview-author">
+            Every book on the shelf opens into the library.
+          </p>
+          <dl id="preview-meta" class="preview-meta" hidden>
+            <div>
+              <dt>Published</dt>
+              <dd id="preview-year"></dd>
+            </div>
+            <div>
+              <dt>Publisher</dt>
+              <dd id="preview-publisher"></dd>
+            </div>
+            <div>
+              <dt>Goodreads</dt>
+              <dd id="preview-rating"></dd>
+            </div>
+          </dl>
+          <a id="preview-link" class="button button-sage button-pill" href="./login.html">
+            Open the library
+          </a>
+        </aside>
+      </section>
+
+      <p id="library-note" class="library-note" hidden></p>
+    </main>
+
+    <footer class="site-footer">
+      <span class="footer-flourish" aria-hidden="true">❦</span>
+      <p>Favourite Books · a personal library of stories worth remembering</p>
+    </footer>
+
+    <div class="page-veil" aria-hidden="true">
+      <div class="veil-book"></div>
+      <p>Opening the book…</p>
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
+    <script src="./js/firebase-config.js?v=8"></script>
+    <script src="./js/utils.js?v=8"></script>
+    <script src="./js/library.js?v=8"></script>
+  </body>
+</html>

@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Favourite Books CMS dashboard" />
+    <title>Favourite Books | Your library</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&display=swap"
+    />
+    <link rel="stylesheet" href="../css/styles.css?v=8" />
+  </head>
+  <body class="dashboard-page">
+    <div id="dashboard-loading" class="loading-screen">
+      <div class="spinner" aria-hidden="true"></div>
+      <p>Opening your library…</p>
+    </div>
+
+    <div id="dashboard-app" class="dashboard-shell" hidden>
+      <aside class="sidebar">
+        <a class="sidebar-brand" href="#overview">
+          <span class="brand-mark small">FB</span>
+          <span>Favourite Books</span>
+        </a>
+
+        <nav class="sidebar-nav" aria-label="Dashboard navigation">
+          <button class="nav-button active" type="button" data-section="overview">
+            <span aria-hidden="true">⌂</span>
+            Overview
+          </button>
+          <button class="nav-button" type="button" data-section="publishers">
+            <span aria-hidden="true">◈</span>
+            Publishers
+          </button>
+          <button class="nav-button" type="button" data-section="books">
+            <span aria-hidden="true">▤</span>
+            Books
+          </button>
+        </nav>
+
+        <div class="sidebar-footer">
+          <a class="sidebar-link" href="../index.html">← View the public shelves</a>
+          <p id="user-email" class="user-email"></p>
+          <button id="logout-button" class="button button-ghost" type="button">
+            Sign out
+          </button>
+        </div>
+      </aside>
+
+      <main class="dashboard-main">
+        <header class="dashboard-header">
+          <button
+            id="menu-button"
+            class="menu-button"
+            type="button"
+            aria-label="Toggle navigation"
+            aria-expanded="false"
+          >
+            ☰
+          </button>
+          <div>
+            <p class="eyebrow">Your library</p>
+            <h1 id="page-title">Overview</h1>
+          </div>
+          <span id="save-status" class="save-status">Synced with Firebase</span>
+        </header>
+
+        <section id="overview-section" class="dashboard-section active">
+          <div class="welcome-card">
+            <div>
+              <p class="eyebrow">Your collection</p>
+              <h2>Welcome to your reading library</h2>
+              <p>
+                Manage the publishers and books that make up your personal
+                favourites collection.
+              </p>
+            </div>
+            <div class="welcome-symbol" aria-hidden="true">❦</div>
+          </div>
+
+          <div class="stat-grid">
+            <article class="stat-card">
+              <p>Publishers</p>
+              <strong id="publisher-count">0</strong>
+              <span>Categories in your library</span>
+            </article>
+            <article class="stat-card">
+              <p>Books</p>
+              <strong id="book-count">0</strong>
+              <span>Favourite titles saved</span>
+            </article>
+          </div>
+
+          <div class="quick-actions">
+            <button class="quick-card" type="button" data-go-to="publishers">
+              <span aria-hidden="true">＋</span>
+              <strong>Add a publisher</strong>
+              <small>Create a new category</small>
+            </button>
+            <button class="quick-card" type="button" data-go-to="books">
+              <span aria-hidden="true">＋</span>
+              <strong>Add a book</strong>
+              <small>Catalogue a favourite</small>
+            </button>
+          </div>
+        </section>
+
+        <section id="publishers-section" class="dashboard-section">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Categories</p>
+              <h2>Manage publishers</h2>
+              <p>Publishers organise the books in your collection.</p>
+            </div>
+          </div>
+
+          <div class="content-grid">
+            <form id="publisher-form" class="editor-card">
+              <div class="editor-heading">
+                <h3 id="publisher-form-title">Add a publisher</h3>
+                <button
+                  id="publisher-cancel"
+                  class="text-button"
+                  type="button"
+                  hidden
+                >
+                  Cancel edit
+                </button>
+              </div>
+              <input id="publisher-key" type="hidden" />
+
+              <label for="publisher-name">Publisher name</label>
+              <input id="publisher-name" type="text" required />
+
+              <label for="publisher-logo">Logo</label>
+              <input
+                id="publisher-logo"
+                type="text"
+                placeholder="assets/images/publishers/name.png"
+                required
+              />
+
+              <label for="publisher-url">Publisher website</label>
+              <input
+                id="publisher-url"
+                type="url"
+                placeholder="https://..."
+                required
+              />
+
+              <p id="publisher-error" class="form-error" role="alert"></p>
+              <button id="publisher-submit" class="button button-primary" type="submit">
+                Save publisher
+              </button>
+            </form>
+
+            <div class="table-card">
+              <div class="table-toolbar">
+                <h3>All publishers</h3>
+                <span id="publisher-table-count" class="count-badge">0</span>
+              </div>
+              <div class="table-scroll">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Logo</th>
+                      <th>Name</th>
+                      <th>Website</th>
+                      <th>Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="publisher-table-body"></tbody>
+                </table>
+              </div>
+              <div id="publisher-empty" class="empty-state" hidden>
+                <span aria-hidden="true">◈</span>
+                <p>No publishers yet. Add your first one.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="books-section" class="dashboard-section">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Collection</p>
+              <h2>Manage books</h2>
+              <p>Add details, cover links and Goodreads ratings.</p>
+            </div>
+          </div>
+
+          <div class="content-grid">
+            <form id="book-form" class="editor-card">
+              <div class="editor-heading">
+                <h3 id="book-form-title">Add a book</h3>
+                <button id="book-cancel" class="text-button" type="button" hidden>
+                  Cancel edit
+                </button>
+              </div>
+              <input id="book-key" type="hidden" />
+
+              <label for="book-title">Title</label>
+              <input id="book-title" type="text" required />
+
+              <label for="book-author">Author</label>
+              <input id="book-author" type="text" required />
+
+              <label for="book-release-year">Release year</label>
+              <input id="book-release-year" type="number" min="0" max="2100" required />
+
+              <label for="book-cover-image">Cover image</label>
+              <input
+                id="book-cover-image"
+                type="text"
+                placeholder="assets/images/covers/name.jpg or https://..."
+                required
+              />
+
+              <label for="book-url">Book URL</label>
+              <input id="book-url" type="url" placeholder="https://..." required />
+
+              <label for="book-goodreads-rating">Goodreads rating</label>
+              <input
+                id="book-goodreads-rating"
+                type="number"
+                min="0"
+                max="5"
+                step="0.01"
+                placeholder="4.5"
+                required
+              />
+
+              <label for="book-goodreads-url">Goodreads URL</label>
+              <input
+                id="book-goodreads-url"
+                type="url"
+                placeholder="https://..."
+                required
+              />
+
+              <label for="book-publisher">Publisher</label>
+              <select id="book-publisher" required>
+                <option value="">Choose a publisher</option>
+              </select>
+
+              <p id="book-error" class="form-error" role="alert"></p>
+              <button id="book-submit" class="button button-primary" type="submit">
+                Save book
+              </button>
+            </form>
+
+            <div class="table-card">
+              <div class="table-toolbar">
+                <h3>All books</h3>
+                <span id="book-table-count" class="count-badge">0</span>
+              </div>
+              <div class="table-scroll">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Cover</th>
+                      <th>Book</th>
+                      <th>Publisher</th>
+                      <th>Rating</th>
+                      <th>Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="book-table-body"></tbody>
+                </table>
+              </div>
+              <div id="book-empty" class="empty-state" hidden>
+                <span aria-hidden="true">▤</span>
+                <p>No books yet. Add your first favourite.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
+    <script src="../js/firebase-config.js?v=8"></script>
+    <script src="../js/utils.js?v=8"></script>
+    <script src="../js/publishers.js?v=8"></script>
+    <script src="../js/books.js?v=8"></script>
+    <script src="../js/dashboard.js?v=8"></script>
+  </body>
+</html>
