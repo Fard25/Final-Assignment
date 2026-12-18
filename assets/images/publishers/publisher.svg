@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240" role="img" aria-label="Publisher">
+  <title>Publisher</title>
+  <circle cx="120" cy="120" r="120" fill="#E3E9DA"/>
+  <circle cx="120" cy="120" r="100" fill="none" stroke="#64775A" stroke-opacity=".35" stroke-width="2"/>
+  <text x="120" y="151" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="92" fill="#64775A" letter-spacing="2">❦</text>
+  <circle cx="120" cy="196" r="3.5" fill="#64775A" fill-opacity=".55"/>
+</svg>

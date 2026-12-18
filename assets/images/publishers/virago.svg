@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240" role="img" aria-label="Virago">
+  <title>Virago</title>
+  <circle cx="120" cy="120" r="120" fill="#E2B4B8"/>
+  <circle cx="120" cy="120" r="100" fill="none" stroke="#5B3338" stroke-opacity=".35" stroke-width="2"/>
+  <text x="120" y="151" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="92" fill="#5B3338" letter-spacing="2">V</text>
+  <circle cx="120" cy="196" r="3.5" fill="#5B3338" fill-opacity=".55"/>
+</svg>
