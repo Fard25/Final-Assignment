@@ -1,7 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240" role="img" aria-label="Penguin Classics">
-  <title>Penguin Classics</title>
-  <circle cx="120" cy="120" r="120" fill="#C8AE8E"/>
-  <circle cx="120" cy="120" r="100" fill="none" stroke="#3F2D24" stroke-opacity=".35" stroke-width="2"/>
-  <text x="120" y="147" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="78" fill="#3F2D24" letter-spacing="2">PC</text>
-  <circle cx="120" cy="196" r="3.5" fill="#3F2D24" fill-opacity=".55"/>
-</svg>
